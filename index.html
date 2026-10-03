@@ -119,6 +119,10 @@
         transition: background-color 0.15s ease, border-color 0.15s ease;
         white-space: nowrap;
       }
+      /* long labels ("… — ohne Registrierung") wrap instead of overflowing a phone */
+      @media (max-width: 480px) {
+        .btn { white-space: normal; height: auto; min-height: 48px; padding: 12px 20px; text-align: center; }
+      }
       .btn--dark  { background: var(--navy-900); color: #fff; }
       .btn--dark:hover { background: var(--navy-800); }
       .btn--action { background: var(--action); color: #fff; }
@@ -1112,7 +1116,7 @@
           </p>
 
           <div class="hero__cta">
-            <a class="btn btn--dark" href="#">
+            <a class="btn btn--dark" href="#" data-sandbox>
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7-4.5-7-4.5z" fill="currentColor"/></svg>
               Live-Sandbox testen
             </a>
@@ -1714,7 +1718,7 @@
           Pilotprogramm für Ihren Betrieb an.
         </p>
         <div class="cta__buttons">
-          <a class="btn btn--action" href="#">
+          <a class="btn btn--action" href="#" data-sandbox>
             <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9l7-4.5-7-4.5z" fill="currentColor"/></svg>
             Live-Sandbox testen — ohne Registrierung
           </a>
@@ -1756,5 +1760,20 @@
         </div>
       </div>
     </footer>
+
+    <script>
+      // The live sandbox runs locally for now. Opened from this machine, the
+      // sandbox buttons go straight into the local app's demo (/demo starts a
+      // demo session, no login). Elsewhere the links stay as they are.
+      (function () {
+        var h = location.hostname;
+        var local = location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" ||
+          h === "[::1]" || h.endsWith(".localhost");
+        if (!local) return;
+        document.querySelectorAll("a[data-sandbox]").forEach(function (a) {
+          a.href = "http://localhost:5173/demo";
+        });
+      })();
+    </script>
   </body>
 </html>
